@@ -9,12 +9,15 @@
   "item.stonemedusa.diamond_battery": "Diamond Battery",
 
   "item.stonemedusa.revival_fluid_flask": "Revival Fluid Flask",
+  "item.stonemedusa.revival_clock": "Revival Clock",
+  "item.stonemedusa.revival_clock.new_delay": "Delay set to: %1$d seconds",
 
   "item.stonemedusa.one_small_step_to_hero_disc": "Music Disc",
   "item.stonemedusa.one_small_step_to_hero_disc.desc": "Hiroaki Tsutsumi - One Small Step (ft. Laura Pitt-Pulford)",
 
   "block.stonemedusa.rusty_medusa_block": "Rusty Medusa Block",
   "block.stonemedusa.rusty_medusa": "Rusty Medusa",
+  "block.stonemedusa.voice_command_block": "Voice Command Block",
 
   "death.attack.petrification": "%1$s statue was destroyed",
   "death.attack.petrification.player": "%1$s statue was destroyed by %2$s",

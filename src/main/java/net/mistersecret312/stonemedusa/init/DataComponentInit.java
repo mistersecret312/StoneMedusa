@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.mistersecret312.stonemedusa.StoneMedusa;
 import net.mistersecret312.stonemedusa.data_components.DiamondBatteryComponent;
+import net.mistersecret312.stonemedusa.data_components.RevivalClockFluidComponent;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -44,6 +45,15 @@ public class DataComponentInit
 
 	public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> FRAGMENT_TYPE =
 			register("fragment_type", builder -> builder.persistent(Codec.INT));
+
+
+	public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> MAX_CLOCK_DELAY =
+			register("max_clock_delay", builder -> builder.persistent(Codec.INT));
+	public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> CLOCK_TICK =
+			register("clock_tick", builder -> builder.persistent(Codec.INT));
+	public static final DeferredHolder<DataComponentType<?>, DataComponentType<RevivalClockFluidComponent>> CLOCK_FLUID =
+			register("clock_fluid", builder -> builder.persistent(RevivalClockFluidComponent.CODEC));
+
 
 	private static <T>DeferredHolder<DataComponentType<?>, DataComponentType<T>> register(String name, UnaryOperator<DataComponentType.Builder<T>> builderOperator)
 	{

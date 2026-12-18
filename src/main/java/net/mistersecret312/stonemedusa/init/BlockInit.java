@@ -9,6 +9,7 @@ import net.mistersecret312.stonemedusa.StoneMedusa;
 import net.mistersecret312.stonemedusa.blocks.EngineeringTableBlock;
 import net.mistersecret312.stonemedusa.blocks.RustyMedusaBlock;
 import net.mistersecret312.stonemedusa.blocks.RustyMedusaItemBlock;
+import net.mistersecret312.stonemedusa.blocks.VoiceCommandBlock;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -26,6 +27,8 @@ public class BlockInit
 			() -> new RustyMedusaBlock(BlockBehaviour.Properties.of().strength(4f).sound(SoundType.METAL).requiresCorrectToolForDrops()));
 	public static final DeferredBlock<Block> RUSTY_MEDUSA = registerBlock("rusty_medusa",
 			() -> new RustyMedusaItemBlock(BlockBehaviour.Properties.of().noOcclusion().noCollission().strength(0f).sound(SoundType.METAL)));
+	public static final DeferredBlock<Block> VOICE_COMMAND_BLOCK = registerBlock("voice_command_block",
+			() -> new VoiceCommandBlock(BlockBehaviour.Properties.of()));
 
 	private static <T extends Block> DeferredBlock<T> registerBlock(String name, Supplier<T> block)
 	{

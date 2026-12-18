@@ -5,9 +5,11 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.player.Input;
+import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.ShaderInstance;
@@ -16,6 +18,7 @@ import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.network.chat.PlayerChatMessage;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -29,11 +32,14 @@ import net.mistersecret312.stonemedusa.data_attachment.MedusaLevelAttachment;
 import net.mistersecret312.stonemedusa.data_attachment.PetrificationAttachment;
 import net.mistersecret312.stonemedusa.init.AttachmentTypeInit;
 import net.mistersecret312.stonemedusa.items.IBorderCustom;
+import net.mistersecret312.stonemedusa.items.RevivalClockItem;
 import net.mistersecret312.stonemedusa.medusa.MedusaBeam;
+import net.mistersecret312.stonemedusa.network.ServerboundClockScrollPacket;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.network.PacketDistributor;
 import org.joml.Matrix4f;
 
 import java.util.Map;
@@ -292,6 +298,39 @@ public class ClientEvents
 			event.setBorderStart(custom.getBorderColors(stack).getFirst());
 			event.setBorderEnd(custom.getBorderColors(stack).getSecond());
 		}
+	}
+
+	@SubscribeEvent
+	public static void scrollMouse(InputEvent.MouseScrollingEvent event)
+	{
+		Minecraft mc = Minecraft.getInstance();
+		LocalPlayer player = mc.player;
+		if (player == null || mc.screen != null)
+			return;
+
+		PetrificationAttachment cap = player.getData(AttachmentTypeInit.PETRIFICATION);
+		if(!cap.shouldInteract())
+		{
+			if(!player.getAbilities().instabuild)
+				event.setCanceled(true);
+			return;
+		}
+
+		if (!Screen.hasShiftDown())
+			return;
+
+		double deltaY = event.getScrollDeltaY();
+		if (deltaY == 0.0)
+			return;
+
+		ItemStack mainHand = player.getMainHandItem();
+		if (!(mainHand.getItem() instanceof RevivalClockItem))
+			return;
+
+		event.setCanceled(true);
+
+		int direction = deltaY > 0 ? 1 : -1;
+		PacketDistributor.sendToServer(new ServerboundClockScrollPacket(direction));
 	}
 
 //	@SubscribeEvent

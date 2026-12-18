@@ -4,10 +4,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.mistersecret312.stonemedusa.StoneMedusa;
-import net.mistersecret312.stonemedusa.items.DiamondBatteryItem;
-import net.mistersecret312.stonemedusa.items.MedusaFragmentItem;
-import net.mistersecret312.stonemedusa.items.MedusaItem;
-import net.mistersecret312.stonemedusa.items.RevivalFluidItem;
+import net.mistersecret312.stonemedusa.items.*;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -32,6 +29,8 @@ public class ItemInit
 
 	public static final DeferredItem<RevivalFluidItem> REVIVAL_FLUID_FLASK = ITEMS.register("revival_fluid_flask",
 			() -> new RevivalFluidItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
+	public static final DeferredItem<RevivalClockItem> REVIVAL_CLOCK = ITEMS.register("revival_clock",
+			() -> new RevivalClockItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));
 
 	public static final DeferredItem<Item> ONE_SMALL_STEP_TO_HERO_DISC = ITEMS.register("one_small_step_to_hero_disc",
 			() -> new Item(new Item.Properties().jukeboxPlayable(SoundInit.ONE_SMALL_STEP_TO_HERO_KEY).stacksTo(1).rarity(Rarity.RARE)));

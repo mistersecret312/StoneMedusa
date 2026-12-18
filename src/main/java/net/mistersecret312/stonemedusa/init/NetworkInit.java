@@ -17,6 +17,10 @@ public class NetworkInit
 				ServerboundConsumeItemPacket::handle);
 		registrar.playToServer(ServerboundResearchProgressPacket.TYPE, ServerboundResearchProgressPacket.STREAM_CODEC,
 				ServerboundResearchProgressPacket::handle);
+		registrar.playToServer(ServerboundVoiceCommandConfigPacket.TYPE, ServerboundVoiceCommandConfigPacket.STREAM_CODEC,
+				ServerboundVoiceCommandConfigPacket::handle);
+		registrar.playToServer(ServerboundClockScrollPacket.TYPE, ServerboundClockScrollPacket.STREAM_CODEC,
+				ServerboundClockScrollPacket::handle);
 
 		//Client
 

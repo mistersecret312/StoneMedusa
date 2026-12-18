@@ -4,6 +4,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.mistersecret312.stonemedusa.StoneMedusa;
 import net.mistersecret312.stonemedusa.block_entities.EngineeringTableBlockEntity;
+import net.mistersecret312.stonemedusa.block_entities.VoiceCommandBlockEntity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -20,6 +21,11 @@ public class BlockEntityInit
 			BLOCK_ENTITIES.register("engineering_table",
 					() -> BlockEntityType.Builder.of(EngineeringTableBlockEntity::new,
 							BlockInit.ENGINEERING_TABLE.get()).build(null));
+
+	public static final Supplier<BlockEntityType<VoiceCommandBlockEntity>> VOICE_COMMAND =
+			BLOCK_ENTITIES.register("voice_command",
+					() -> BlockEntityType.Builder.of(VoiceCommandBlockEntity::new,
+							BlockInit.VOICE_COMMAND_BLOCK.get()).build(null));
 
 	public static void register(IEventBus bus)
 	{
