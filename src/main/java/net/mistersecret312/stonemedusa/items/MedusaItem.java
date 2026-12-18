@@ -13,11 +13,15 @@ import net.minecraft.util.FastColor;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ClickAction;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.tooltip.TooltipComponent;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.PotionItem;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
@@ -214,29 +218,6 @@ public class MedusaItem extends Item implements IMedusa,IBorderCustom
 	public InteractionResultHolder<ItemStack> use(Level pLevel, Player pPlayer, InteractionHand pUsedHand)
 	{
 		ItemStack itemstack = pPlayer.getItemInHand(pUsedHand);
-		if(pPlayer.isShiftKeyDown())
-		{
-			InteractionHand otherHand = pUsedHand.equals(InteractionHand.MAIN_HAND) ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
-			if(itemstack.has(DataComponentInit.BATTERY))
-			{
-				DiamondBatteryComponent battery = itemstack.get(DataComponentInit.BATTERY);
-				if(battery != null)
-				{
-					itemstack.remove(DataComponentInit.BATTERY);
-					if(!pPlayer.addItem(battery.batteryStack()))
-						pPlayer.drop(battery.batteryStack(), true, false);
-				}
-			}
-			else if(pPlayer.getItemInHand(otherHand).getItem() instanceof DiamondBatteryItem
-							&& !itemstack.has(DataComponentInit.BATTERY))
-			{
-				ItemStack battery = pPlayer.getItemInHand(otherHand);
-				itemstack.set(DataComponentInit.BATTERY, new DiamondBatteryComponent(battery));
-				pPlayer.setItemInHand(otherHand, ItemStack.EMPTY);
-			}
-			return InteractionResultHolder.consume(itemstack);
-		}
-
 		pLevel.playSound(null, pPlayer.getX(), pPlayer.getY(), pPlayer.getZ(),
 				SoundEvents.SNOWBALL_THROW, SoundSource.NEUTRAL, 0.5F, 0.4F / (pLevel.getRandom().nextFloat() * 0.4F + 0.8F));
 		if (!pLevel.isClientSide)
@@ -261,6 +242,40 @@ public class MedusaItem extends Item implements IMedusa,IBorderCustom
 		else itemstack.set(DataComponentInit.DEVICE_ID, UUID.randomUUID());
 
 		return InteractionResultHolder.sidedSuccess(itemstack, pLevel.isClientSide());
+	}
+
+	@Override
+	public boolean overrideOtherStackedOnMe(ItemStack stack, ItemStack other, Slot slot, ClickAction action,
+											Player player, SlotAccess access)
+	{
+		if(other.isEmpty())
+		{
+			DiamondBatteryComponent battery = stack.get(DataComponentInit.BATTERY);
+			if(battery != null)
+			{
+				stack.remove(DataComponentInit.BATTERY);
+				player.containerMenu.setCarried(battery.batteryStack());
+			}
+
+			player.playSound(SoundEvents.BUNDLE_REMOVE_ONE, 0.8F,
+					0.8F + player.level().getRandom().nextFloat() * 0.4F);
+			return true;
+		}
+		else
+		{
+			if(other.getItem() instanceof DiamondBatteryItem && !stack.has(DataComponentInit.BATTERY))
+			{
+				DiamondBatteryComponent battery = new DiamondBatteryComponent(other.copyWithCount(1));
+
+				stack.set(DataComponentInit.BATTERY, battery);
+				other.setCount(other.getCount()-1);
+				player.playSound(SoundEvents.BUNDLE_INSERT, 0.8F,
+						0.8F + player.level().getRandom().nextFloat() * 0.4F);
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	@Override

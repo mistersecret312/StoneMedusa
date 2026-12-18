@@ -25,27 +25,6 @@ public class DiamondBatteryItem extends Item implements IBorderCustom
         super(pProperties);
     }
 
-	@Override
-    public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected)
-    {
-        super.inventoryTick(stack, level, entity, slotId, isSelected);
-        int energy = getEnergy(stack);
-        if(energy > 0 && false)
-        {
-            setEnergy(stack, energy);
-        }
-    }
-
-    @Override
-    public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltipComponents,
-                                TooltipFlag tooltipFlag)
-    {
-        super.appendHoverText(stack, context, tooltipComponents, tooltipFlag);
-        NumberFormat percentage = NumberFormat.getPercentInstance();
-        percentage.setMaximumFractionDigits(1);
-        percentage.setMinimumFractionDigits(0);
-    }
-
     @Override
     public Component getName(ItemStack stack)
     {
