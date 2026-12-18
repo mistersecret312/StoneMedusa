@@ -7,6 +7,7 @@ import net.minecraft.world.entity.MobCategory;
 import net.mistersecret312.stonemedusa.StoneMedusa;
 import net.mistersecret312.stonemedusa.entity.ThrownMedusaEntity;
 import net.mistersecret312.stonemedusa.entity.ThrownRevivalFluidEntity;
+import net.mistersecret312.stonemedusa.entity.ThrownRustyMedusaEntity;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -29,6 +30,12 @@ public class EntityInit
 											.sized(0.25f, 0.25f)
 											.build(ResourceLocation.fromNamespaceAndPath(StoneMedusa.MODID,
 													"thrown_medusa").toString()));
+	public static final DeferredHolder<EntityType<?>, EntityType<ThrownRustyMedusaEntity>> RUSTY_MEDUSA =
+			ENTITY_TYPES.register("thrown_rusty_medusa",
+					() -> EntityType.Builder.<ThrownRustyMedusaEntity>of(ThrownRustyMedusaEntity::new, MobCategory.MISC)
+											.sized(0.25f, 0.25f)
+											.build(ResourceLocation.fromNamespaceAndPath(StoneMedusa.MODID,
+													"thrown_rusty_medusa").toString()));
 	public static void register(IEventBus bus)
 	{
 		ENTITY_TYPES.register(bus);

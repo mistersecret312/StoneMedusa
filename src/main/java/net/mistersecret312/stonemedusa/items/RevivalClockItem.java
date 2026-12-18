@@ -125,6 +125,9 @@ public class RevivalClockItem extends Item
 	public boolean overrideOtherStackedOnMe(ItemStack stack, ItemStack other, Slot slot, ClickAction action,
 											Player player, SlotAccess access)
 	{
+		if(action.equals(ClickAction.PRIMARY))
+			return false;
+
 		if(other.isEmpty())
 		{
 			ItemStack fluidStack = getClockFluid(stack);

@@ -52,6 +52,7 @@ public class ServerPacketHandler
 			clockItem.setMaxTickDelay(stack, clockItem.getMaxTickDelay(stack) + direction * 20);
 			if(clockItem.getMaxTickDelay(stack) <= 0)
 				clockItem.setMaxTickDelay(stack, 20);
+			clockItem.setTickDelay(stack, clockItem.getMaxTickDelay(stack));
 			player.displayClientMessage(Component.translatable("item.stonemedusa.revival_clock.new_delay", clockItem.getMaxTickDelay(stack)/20), true);
 		}
 	}

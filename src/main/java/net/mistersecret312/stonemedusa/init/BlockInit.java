@@ -25,7 +25,7 @@ public class BlockInit
 			() -> new EngineeringTableBlock(BlockBehaviour.Properties.of().noOcclusion()));
 	public static final DeferredBlock<Block> RUSTY_MEDUSA_BLOCK = registerBlock("rusty_medusa_block",
 			() -> new RustyMedusaBlock(BlockBehaviour.Properties.of().strength(4f).sound(SoundType.METAL).requiresCorrectToolForDrops()));
-	public static final DeferredBlock<Block> RUSTY_MEDUSA = registerBlock("rusty_medusa",
+	public static final DeferredBlock<Block> RUSTY_MEDUSA = BLOCKS.register("rusty_medusa",
 			() -> new RustyMedusaItemBlock(BlockBehaviour.Properties.of().noOcclusion().noCollission().strength(0f).sound(SoundType.METAL)));
 	public static final DeferredBlock<Block> VOICE_COMMAND_BLOCK = registerBlock("voice_command_block",
 			() -> new VoiceCommandBlock(BlockBehaviour.Properties.of()));

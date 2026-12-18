@@ -248,6 +248,9 @@ public class MedusaItem extends Item implements IMedusa,IBorderCustom
 	public boolean overrideOtherStackedOnMe(ItemStack stack, ItemStack other, Slot slot, ClickAction action,
 											Player player, SlotAccess access)
 	{
+		if(action.equals(ClickAction.PRIMARY))
+			return false;
+
 		if(other.isEmpty())
 		{
 			DiamondBatteryComponent battery = stack.get(DataComponentInit.BATTERY);

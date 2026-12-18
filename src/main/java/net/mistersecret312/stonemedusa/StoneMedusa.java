@@ -21,6 +21,7 @@ import net.mistersecret312.stonemedusa.client.tooltip.DiamondBatteryTooltipRende
 import net.mistersecret312.stonemedusa.data_attachment.MedusaLevelAttachment;
 import net.mistersecret312.stonemedusa.entity.ThrownMedusaEntity;
 import net.mistersecret312.stonemedusa.entity.ThrownRevivalFluidEntity;
+import net.mistersecret312.stonemedusa.entity.ThrownRustyMedusaEntity;
 import net.mistersecret312.stonemedusa.init.*;
 import net.mistersecret312.stonemedusa.items.MedusaItem;
 import net.mistersecret312.stonemedusa.items.properties.DiamondBatteryItemProperty;
@@ -151,6 +152,21 @@ public class StoneMedusa
 					itemStack.shrink(1);
 					return itemStack;
 				});
+
+			DispenserBlock.registerBehavior(ItemInit.RUSTY_MEDUSA, (blockSource, itemStack) ->
+				{
+					Level level = blockSource.level();
+					Position pos = DispenserBlock.getDispensePosition(blockSource);
+					Direction dir = blockSource.state().getValue(DispenserBlock.FACING);
+					ProjectileItem.DispenseConfig config = ProjectileItem.DispenseConfig.DEFAULT;
+
+					ThrownRustyMedusaEntity medusa = new ThrownRustyMedusaEntity(level, pos.x(), pos.y(), pos.z());
+					medusa.shoot(dir.getStepX(), (float)dir.getStepY() + 0.1F, dir.getStepZ(), config.power(), config.uncertainty());
+					level.addFreshEntity(medusa);
+
+					itemStack.shrink(1);
+					return itemStack;
+				});
 		});
 	}
 
@@ -181,6 +197,7 @@ public class StoneMedusa
 		{
 			event.registerEntityRenderer(EntityInit.THROWN_REVIVAL_FLUID.get(), ThrownItemRenderer::new);
 			event.registerEntityRenderer(EntityInit.MEDUSA.get(), ThrownItemRenderer::new);
+			event.registerEntityRenderer(EntityInit.RUSTY_MEDUSA.get(), ThrownItemRenderer::new);
 		}
 
 		@SubscribeEvent

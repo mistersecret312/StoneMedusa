@@ -313,7 +313,6 @@ public class ClientEvents
 		{
 			if(!player.getAbilities().instabuild)
 				event.setCanceled(true);
-			return;
 		}
 
 		if (!Screen.hasShiftDown())
