@@ -64,8 +64,7 @@ public class VoiceCommandBlock extends BaseEntityBlock
 	{
 		if(!level.isClientSide() && level.getBlockEntity(pos) instanceof VoiceCommandBlockEntity blockEntity)
 		{
-			if(hitResult.getDirection().equals(Direction.UP))
-				player.openMenu(new SimpleMenuProvider(blockEntity, Component.literal("")), pos);
+			player.openMenu(new SimpleMenuProvider(blockEntity, Component.literal("")), pos);
 			return InteractionResult.SUCCESS;
 		}
 
