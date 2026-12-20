@@ -1,14 +1,18 @@
 {
-  "name": "basic",
-  "icon": "stonemedusa:textures/item/diamond_battery_1.png",
+  "name": "advanced_energetics",
+  "icon": "stonemedusa:textures/item/diamond_battery_2.png",
+  "prerequisites":
+  [
+    "stonemedusa:energetics/root"
+  ],
   "grid":
   {
-    "radius": 4,
+    "radius": 5,
     "tiles":
     [
       {
         "row": 0,
-        "column": -2,
+        "column": -3,
         "data":
         {
           "type": "start",
@@ -17,7 +21,7 @@
       },
       {
         "row": 0,
-        "column": 2,
+        "column": 3,
         "data":
         {
           "type": "end",

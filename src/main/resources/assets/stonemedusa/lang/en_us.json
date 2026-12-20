@@ -24,6 +24,20 @@
   "death.attack.petrification.player": "%1$s statue was destroyed by %2$s",
   "death.attack.petrification.item": "%1$s statue was destroyed by %2$s using %3$s",
 
+  "research_category.stonemedusa.energetics": "Energetics",
+  "research_entry.stonemedusa.energetics": "Energetics",
+  "research_entry.stonemedusa.advanced_energetics": "Advanced Energetics",
+
+  "research_category.stonemedusa.engineering": "Engineering",
+  "research_entry.stonemedusa.engineering": "Engineering",
+
+  "research_category.stonemedusa.petrification": "Petrification",
+  "research_entry.stonemedusa.petrification": "Petrification",
+  "research_entry.stonemedusa.advanced": "Advanced Research",
+  "research_entry.stonemedusa.revival_fluid": "Revival Fluid",
+  "research_entry.stonemedusa.revival_clock": "Revival Clock",
+
+
   "advancements.stonemedusa.start.title": "Dr.STONE - Medusa",
   "advancements.stonemedusa.start.description": "Find a Rusty Medusa, and start your Science Journey",
 

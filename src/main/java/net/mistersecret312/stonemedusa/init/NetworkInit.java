@@ -21,6 +21,8 @@ public class NetworkInit
 				ServerboundVoiceCommandConfigPacket::handle);
 		registrar.playToServer(ServerboundClockScrollPacket.TYPE, ServerboundClockScrollPacket.STREAM_CODEC,
 				ServerboundClockScrollPacket::handle);
+		registrar.playToServer(ServerboundOpenResearchScreenPacket.TYPE, ServerboundOpenResearchScreenPacket.STREAM_CODEC,
+				ServerboundOpenResearchScreenPacket::handle);
 
 		//Client
 

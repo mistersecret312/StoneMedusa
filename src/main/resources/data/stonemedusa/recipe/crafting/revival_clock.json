@@ -4,7 +4,7 @@
   "pattern": [
     "NCN",
     "I I",
-    "NIN"
+    "NMN"
   ],
   "key": {
     "I": {
@@ -15,6 +15,9 @@
     },
     "C": {
       "item": "minecraft:clock"
+    },
+    "M": {
+      "item": "stonemedusa:mobius_plating"
     }
   },
   "result": {

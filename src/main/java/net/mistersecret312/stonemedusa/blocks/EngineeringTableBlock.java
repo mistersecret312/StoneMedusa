@@ -18,6 +18,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.mistersecret312.stonemedusa.block_entities.EngineeringTableBlockEntity;
 import net.mistersecret312.stonemedusa.menus.EngineeringStorageMenu;
+import net.mistersecret312.stonemedusa.menus.EngineeringTreeTableMenu;
 import org.jetbrains.annotations.Nullable;
 
 public class EngineeringTableBlock extends BaseEntityBlock
@@ -35,7 +36,22 @@ public class EngineeringTableBlock extends BaseEntityBlock
 	{
 		if(!level.isClientSide() && level.getBlockEntity(pos) instanceof EngineeringTableBlockEntity blockEntity)
 		{
-			if(hitResult.getDirection().equals(Direction.UP))
+			if(hitResult.getDirection().equals(Direction.NORTH))
+				player.openMenu(new MenuProvider()
+				{
+					@Override
+					public Component getDisplayName()
+					{
+						return Component.literal("Engineering Table");
+					}
+
+					@Override
+					public AbstractContainerMenu createMenu(int containerId, Inventory playerInventory, Player player)
+					{
+						return new EngineeringTreeTableMenu(containerId, playerInventory, blockEntity);
+					}
+				}, pos);
+			else if(hitResult.getDirection().equals(Direction.UP))
 				player.openMenu(new SimpleMenuProvider(blockEntity, Component.literal("Engineering Table")), pos);
 			else player.openMenu(new MenuProvider()
 			{

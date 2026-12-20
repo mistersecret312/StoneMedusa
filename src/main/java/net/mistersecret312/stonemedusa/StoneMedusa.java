@@ -16,6 +16,7 @@ import net.mistersecret312.stonemedusa.client.MedusaBeamRenderers;
 import net.mistersecret312.stonemedusa.client.beams.DefaultBeamRenderer;
 import net.mistersecret312.stonemedusa.client.screens.EngineeringScreen;
 import net.mistersecret312.stonemedusa.client.screens.EngineeringStorageScreen;
+import net.mistersecret312.stonemedusa.client.screens.EngineeringTreeScreen;
 import net.mistersecret312.stonemedusa.client.screens.VoiceCommandScreen;
 import net.mistersecret312.stonemedusa.client.tooltip.DiamondBatteryTooltipRenderer;
 import net.mistersecret312.stonemedusa.data_attachment.MedusaLevelAttachment;
@@ -218,6 +219,7 @@ public class StoneMedusa
 		@SubscribeEvent
 		public static void registerScreens(RegisterMenuScreensEvent event)
 		{
+			event.register(MenuInit.ENGINEERING_RESEARCH_TREE.get(), EngineeringTreeScreen::new);
 			event.register(MenuInit.ENGINEERING_RESEARCH.get(), EngineeringScreen::new);
 			event.register(MenuInit.ENGINEERING_STORAGE.get(), EngineeringStorageScreen::new);
 			event.register(MenuInit.VOICE_COMMAND.get(), VoiceCommandScreen::new);

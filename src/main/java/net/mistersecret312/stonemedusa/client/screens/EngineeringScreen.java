@@ -18,6 +18,7 @@ import net.mistersecret312.stonemedusa.StoneMedusa;
 import net.mistersecret312.stonemedusa.client.screens.widgets.*;
 import net.mistersecret312.stonemedusa.data_attachment.ResearchAttachment;
 import net.mistersecret312.stonemedusa.init.AttachmentTypeInit;
+import net.mistersecret312.stonemedusa.init.ItemInit;
 import net.mistersecret312.stonemedusa.menus.EngineeringTableMenu;
 import net.mistersecret312.stonemedusa.network.ServerboundResearchProgressPacket;
 import net.mistersecret312.stonemedusa.research.ResearchEntry;
@@ -61,13 +62,13 @@ public class EngineeringScreen extends AbstractContainerScreen<EngineeringTableM
 		int x = (width) / 2;
 		int y = (height) / 2;
 
-		placeTypeButton(new TileTypeItemWidget(100, 100, Items.COPPER_INGOT,
+		placeTypeButton(new TileTypeItemWidget(100, 100, ItemInit.WAVEGUIDE_FILAMENT.get(),
 				TilePlacement.WIRE, this));
-		placeTypeButton(new TileTypeItemWidget(100, 126, Items.IRON_INGOT,
+		placeTypeButton(new TileTypeItemWidget(100, 126, ItemInit.MOBIUS_PLATING.get(),
 				TilePlacement.PLATE, this));
-		placeTypeButton(new TileTypeItemWidget(100, 152, Items.GOLD_INGOT,
+		placeTypeButton(new TileTypeItemWidget(100, 152, ItemInit.CRYSTAL_RECEPTACLE.get(),
 				TilePlacement.BOOSTER, this));
-		placeTypeButton(new TileTypeItemWidget(100, 178, Items.DIAMOND,
+		placeTypeButton(new TileTypeItemWidget(100, 178, ItemInit.SPATIAL_MANIFOLD.get(),
 				TilePlacement.SPLITTER, this));
 
 		ResourceLocation latest = this.player.getData(AttachmentTypeInit.RESEARCH.get()).latestResearch;
@@ -201,6 +202,7 @@ public class EngineeringScreen extends AbstractContainerScreen<EngineeringTableM
 				tilesTag.add(tileTag);
 			});
 		tag.put("tiles", tilesTag);
+		tag.putBoolean("completed", this.solved);
 		PacketDistributor.sendToServer(new ServerboundResearchProgressPacket(resourceLocation, tag));
 	}
 
@@ -264,8 +266,12 @@ public class EngineeringScreen extends AbstractContainerScreen<EngineeringTableM
 		int x = (width) / 2;
 		int y = (height) / 3;
 
+		Registry<ResearchEntry> registry = Minecraft.getInstance().level.registryAccess().registryOrThrow(ResearchEntry.REGISTRY_KEY);
+		ResourceLocation key = registry.getKey(activeEntry);
+		if(key != null)
+			graphics.drawCenteredString(Minecraft.getInstance().font, Component.translatable("research_entry."+key.getNamespace()+"."+activeEntry.name()), x, y-35, -1);
 		if(solved)
-			graphics.drawCenteredString(Minecraft.getInstance().font, "Solved!", x, y, 0x00FFF00);
+			graphics.drawCenteredString(Minecraft.getInstance().font, "Solved!", x, y-20, 0x00FFF00);
 	}
 
 	@Override

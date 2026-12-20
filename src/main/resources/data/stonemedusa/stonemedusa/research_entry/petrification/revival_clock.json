@@ -1,0 +1,34 @@
+{
+  "name": "revival_clock",
+  "icon": "stonemedusa:textures/item/revival_clock.png",
+  "prerequisites":
+  [
+    "stonemedusa:petrification/advanced",
+    "stonemedusa:petrification/revival_fluid"
+  ],
+  "grid":
+  {
+    "radius": 5,
+    "tiles":
+    [
+      {
+        "row": 0,
+        "column": -3,
+        "data":
+        {
+          "type": "start",
+          "signal_strength": 15
+        }
+      },
+      {
+        "row": 0,
+        "column": 3,
+        "data":
+        {
+          "type": "end",
+          "required_signal": 15
+        }
+      }
+    ]
+  }
+}

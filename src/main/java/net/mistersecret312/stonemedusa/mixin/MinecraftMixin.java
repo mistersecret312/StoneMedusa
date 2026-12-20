@@ -16,7 +16,7 @@ public class MinecraftMixin
 	public void petrifiedNothing(CallbackInfo ci)
 	{
 		Player player = Minecraft.getInstance().player;
-		if(player == null || player.getAbilities().instabuild)
+		if(player == null || player.getAbilities().instabuild || player.hasPermissions(2))
 			return;
 
 		PetrificationAttachment cap = player.getData(AttachmentTypeInit.PETRIFICATION);

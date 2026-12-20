@@ -23,6 +23,7 @@ import net.mistersecret312.stonemedusa.config.MedusaConfig;
 import net.mistersecret312.stonemedusa.data_attachment.MedusaLevelAttachment;
 import net.mistersecret312.stonemedusa.data_attachment.PetrificationAttachment;
 import net.mistersecret312.stonemedusa.init.AttachmentTypeInit;
+import net.mistersecret312.stonemedusa.init.TagsInit;
 import net.mistersecret312.stonemedusa.items.MedusaItem;
 import net.mistersecret312.stonemedusa.medusa.MedusaBeam;
 import net.mistersecret312.stonemedusa.medusa.PetrifiedArea;
@@ -102,10 +103,16 @@ public class CommonEvents
 		PetrificationAttachment cap = entity.getData(AttachmentTypeInit.PETRIFICATION);
 		if(!cap.shouldInteract())
 		{
+			DamageSource source = event.getSource();
+			if(source.is(TagsInit.DamageTypes.PETRIFIED_IMMUNE))
+			{
+				event.setCanceled(true);
+				return;
+			}
+
 			cap.crackStage++;
 			entity.syncData(AttachmentTypeInit.PETRIFICATION);
 
-			DamageSource source = event.getSource();
 			if(!source.is(MedusaUtil.PETRIFICATION_DAMAGE_TYPE))
 				event.setCanceled(true);
 		}

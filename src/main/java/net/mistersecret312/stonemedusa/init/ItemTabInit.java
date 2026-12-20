@@ -32,11 +32,11 @@ public class ItemTabInit
 									 output.accept(ItemInit.REVIVAL_CLOCK);
 
 									 output.accept(ItemInit.MOBIUS_PLATING);
-//									 output.accept(ItemInit.WAVEGUIDE_FILAMENT);
+									 output.accept(ItemInit.WAVEGUIDE_FILAMENT);
 									 output.accept(ItemInit.CRYSTAL_RECEPTACLE);
 									 output.accept(ItemInit.SPATIAL_MANIFOLD);
 
-//									 output.accept(BlockInit.ENGINEERING_TABLE.asItem());
+									 output.accept(BlockInit.ENGINEERING_TABLE.asItem());
 									 output.accept(BlockInit.RUSTY_MEDUSA_BLOCK.asItem());
 									 output.accept(BlockInit.RUSTY_MEDUSA.asItem());
 									 output.accept(ItemInit.ONE_SMALL_STEP_TO_HERO_DISC);

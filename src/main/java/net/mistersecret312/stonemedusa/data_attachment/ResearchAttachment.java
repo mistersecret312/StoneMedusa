@@ -38,6 +38,14 @@ public class ResearchAttachment implements INBTSerializable<CompoundTag>
 		player.syncData(AttachmentTypeInit.RESEARCH);
 	}
 
+	public boolean isCompleted(ResourceLocation id)
+	{
+		CompoundTag tag = researches.get(id);
+		if(tag == null || tag.isEmpty() || !tag.contains("completed"))
+			return false;
+		return tag.getBoolean("completed");
+	}
+
 	@Override
 	public @UnknownNullability CompoundTag serializeNBT(HolderLookup.Provider provider)
 	{

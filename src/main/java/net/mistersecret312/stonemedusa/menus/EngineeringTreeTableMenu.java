@@ -24,7 +24,7 @@ public class EngineeringTreeTableMenu extends AbstractContainerMenu
 
 	public EngineeringTreeTableMenu(int containerId, Inventory inventory, BlockEntity blockEntity)
 	{
-		super(MenuInit.ENGINEERING_RESEARCH.get(), containerId);
+		super(MenuInit.ENGINEERING_RESEARCH_TREE.get(), containerId);
 		this.blockEntity = (EngineeringTableBlockEntity) blockEntity;
 		this.level = inventory.player.level();
 	}
